@@ -20,14 +20,15 @@ def nota():
 def ler_nota(mensagem):
     while True:
         entrada = input(mensagem).strip().replace(",", ".")
-    try:
-        nota = float(entrada)
-    except ValueError:
-        print("Digite uma nota númerica: ")
-        continue
-    if not 0 <= nota <= 10:
-        print("A nota deve estar entre 0 e 10.")
-        continue
-    return nota
+        try:
+            nota = float(entrada)
+        except ValueError:
+            print("Digite uma nota numérica.")
+            continue
+        if not 0 <= nota <= 10:
+            print("A nota deve estar entre 0 e 10.")
+            continue
+        return nota
+
 nota = ler_nota("Nota: ")
 print(f"Nota aceita: {nota:.2f}")
